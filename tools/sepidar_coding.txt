@@ -1,0 +1,338 @@
+=== SHEET: Sheet dims: A1:P337 ===
+✓ | كد حساب | ماهيت گروه حساب | عنوان | عنوان (2) | نوع | تفصيلي پذير | ارزي | تسعير پذير | پيگيري | فعال | نمایش در گزارشات مدیریتی | ارتباط با سرفصل
+ |  |  | حسابها | Accounts
+ | 11 |  | داراييهاي جاري | Current assets | گروه
+ | 12 |  | داراييهاي غيرجاري | Non-current assets | گروه
+ | 21 |  | بدهيهاي جاري | Current debts | گروه
+ | 22 |  | بدهيهاي غير جاري | Non-current debts | گروه
+ | 31 |  | حقوق مالكانه | Equity | گروه
+ | 41 |  | فروش و درآمدها | Sales and incomes | گروه
+ | 51 |  | بهاي تمام شده كالاي فروش رفته | Cost of sold product | گروه
+ | 61 |  | هزينه هاي عملياتي | Operating costs | گروه
+ | 62 |  | ساير هزينه ها و درآمدهاي غير عملياتي | Other costs and non-operating revenues | گروه
+ | 91 |  | حسابهاي انتظامي | Disciplinary accounts | گروه
+ | 1110 | بدهكار | موجودي نقد و بانك | Bank and cash balance | كل
+ | 1111 | بدهكار | سپرده هاي كوتاه مدت | Short-term deposits | كل
+ | 1112 | بدهكار | حسابها و اسناد دريافتني تجاري | Accounts and trade notes receivable | كل
+ | 1113 | بدهكار | ساير حسابها و اسناد دريافتني | Other accounts and notes receivable | كل
+ | 1114 | بدهكار | سرمايه گذاري ‌هاي كوتاه مدت | Short-term investments | كل
+ | 1115 | بدهكار | موجودي انبارها | Warehouse inventory | كل
+ | 1116 | بدهكار | كار درجريان ساخت | Work in progress | كل
+ | 1117 | بدهكار | سفارشات و اقلام در راه | Orders and goods in transit | كل
+ | 1118 | بدهكار | پيش پرداختها | Down payments | كل
+ | 1210 | بدهكار | دارايي‌هاي ثابت مشهود | Tangible fixed assets | كل
+ | 1211 | بستانكار | استهلاك انباشته | Accumulated depreciation | كل
+ | 1212 | بدهكار | داراييهاي ثابت نامشهود | Intangible fixed assets | كل
+ | 1213 | بدهكار | سپرده‌ ها و مطالبات بلند مدت | Long-term deposits and claims | كل
+ | 1214 | بدهكار | ساير دارائيها | Other assets | كل
+ | 2110 | بستانكار | حسابها و اسناد پرداختني تجاري | Accounts and trade notes payable | كل
+ | 2111 | بستانكار | ساير حسابهاي پرداختني | Other payable accounts | كل
+ | 2112 | بستانكار | پيش ‌دريافتها | Advances | كل
+ | 2113 | بستانكار | ذخيره ماليات | Tax reserve | كل
+ | 2114 | بستانكار | ساير ذخاير | Other reserves | كل
+ | 2210 | بستانكار | حسابها و اسناد پرداختني بلند مدت | Long-term accounts and notes payable | كل
+ | 2211 | بستانكار | تسهيلات مالي دريافتي بلند مدت | Long-term received financial facilities | كل
+ | 2212 | بستانكار | ذخيره مزاياي پايان خدمت كاركنان | End-of-service gratuity of employees | كل
+ | 3110 | بستانكار | سرمايه | Capital | كل
+ | 3111 | بستانكار | اندوخته قانوني | Legal reserve | كل
+ | 3112 | بستانكار | ساير اندوخته ها | Other accumulations | كل
+ | 3113 | بستانكار | سود و زيان انباشته | Retained earning and loss | كل
+ | 3114 | بستانكار | سود و زيان جاري | Current earning and loss | كل
+ | 3115 | بستانكار | تقسيم سود | Dividend | كل
+ | 4110 | بستانكار | فروش | Sales | كل
+ | 4112 | بستانكار | ساير درآمد‌ها و هزينه هاي عملياتي | Other operating revenues and costs | كل
+ | 5110 | بدهكار | بهاي تمام شده كالاي فروش رفته | Cost of sold product | كل
+ | 6110 | بدهكار | هزينه هاي حقوق و دستمزد | Payroll costs | كل
+ | 6111 | بدهكار | هزينه هاي كاركنان | Employee costs | كل
+ | 6112 | بدهكار | ساير هزينه هاي عملياتي | Other operating costs | كل
+ | 6113 | بدهكار | هزينه‌ هاي‌ استهلاك | Depreciation costs | كل
+ | 6114 | بدهكار | هزينه‌ هاي بازاريابي و توزيع و فروش | Marketing, distribution, and sales costs | كل
+ | 6115 | بدهكار | هزينه هاي اداري و تشكيلاتي | Administrative costs | كل
+ | 6210 | بدهكار | هزينه هاي مالي | Financial costs | كل
+ | 6211 | بدهكار | ساير درآمدها و هزينه هاي غير عملياتي | Other non-operating revenues and costs | كل
+ | 9110 | مهم نيست | حسابهاي انتظامي به نفع شركت | Contra asset | كل
+ | 9111 | مهم نيست | حسابهاي انتظامي به عهده شركت | Contra liability | كل
+ | 9112 | مهم نيست | طرف حسابهاي انتظامي | Contra memorandum accounts | كل
+ | 9113 | مهم نيست | حسابهاي كنترلي | Control accounts | كل
+ | 111001 | بدهكار | صندوق هاي ريالي | Rials funds | معين
+ | 111002 | بدهكار | صندوق هاي ارزي | Currency funds | معين
+ | 111003 | بدهكار | تنخواه گردانهاي ريالي | Rials petty cash | معين
+ | 111004 | بدهكار | تنخواه گردانهاي ارزي | Currency petty cash | معين
+ | 111005 | بدهكار | موجودي بانكهاي ريالي | Rials bank balance | معين
+ | 111006 | بدهكار | موجودي بانكهاي ارزي | Currency bank balance | معين
+ | 111007 | بدهكار | موجودي كارت خوان هاي ريالي | Rials POS balance | معين
+ | 111008 | بدهكار | موجودي كارت خوان هاي ارزي | Currency POS balance | معين
+ | 111009 | بدهكار | وجوه بين راهي | Cash in transit | معين
+ | 111010 | بدهكار | موجودي واريز نامه هاي ارزي | Currency deposit slip balance | معين
+ | 111101 | بدهكار | سپرده هاي گمركي | Customs deposit | معين
+ | 111102 | بدهكار | سپرده ضمانتنامه هاي بانكي | Bank guarantee deposit | معين
+ | 111103 | بدهكار | سپرده شركت در مناقصه | Tender deposit | معين
+ | 111104 | بدهكار | سپرده بيمه | Insurance deposit | معين
+ | 111105 | بدهكار | سپرده حسن انجام كار | Retention money | معين
+ | 111106 | بدهكار | ساير سپرده‌ها | Other deposits | معين
+ | 111201 | بدهكار | حسابهاي دريافتني تجاري | Trade accounts receivable | معين
+ | 111202 | بدهكار | چكهاي دريافتني نزد صندوق | Checks receivable at fund | معين
+ | 111203 | بدهكار | چكهاي در جريان وصول | Checks in Collection | معين
+ | 111204 | بدهكار | اسناد واخواست شده | Dishonored notes | معين
+ | 111205 | بدهكار | ذخيره مطالبات مشكوك الوصول | Doubtful debts reserve | معين
+ | 111301 | بدهكار | مساعده حقوق | Advance payment | معين
+ | 111302 | بدهكار | وام كاركنان | Employee loans | معين
+ | 111303 | بدهكار | جاري شركا | Partners current account | معين
+ | 111304 | بدهكار | ساير حسابهاي دريافتني | Other receivable accounts | معين
+ | 111305 | بدهكار | كسر صندوق | Cash deficit | معين
+ | 111306 | بدهكار | وديعه اجاره | Rental deposit | معين
+ | 111307 | بدهكار | خسارات قابل دريافت ازبيمه | Insurance claim receivable | معين
+ | 111401 | بدهكار | سپرده ‌هاي كوتاه مدت نزد بانكها | Short-term deposits at banks | معين
+ | 111501 | بدهكار | موجودي انبار مواد اوليه | Raw material inventory | معين
+ | 111502 | بدهكار | موجودي انبار محصولات | Product inventory | معين
+ | 111503 | بدهكار | موجودي انبار ملزومات و مواد مصرفي | Supplies inventory | معين
+ | 111504 | بدهكار | موجودي انبار مرجوعي | Returned inventory | معين
+ | 111505 | بدهكار | موجودي انبار ضايعات | Salvage inventory | معين
+ | 111506 | بدهكار | موجودي انبار پاي كار | Bench stock inventory | معين
+ | 111507 | بدهكار | موجودي انبار بسته بندي | Packaging inventory | معين
+ | 111508 | بدهكار | موجودي انبار قطعات و لوازم يدكي | Spare parts inventory | معين
+ | 111509 | بدهكار | موجودي انبار تاسيسات | Facility inventory | معين
+ | 111510 | بدهكار | موجودي انبار ابزارآلات و تجهيزات | Equipment inventory | معين
+ | 111511 | بدهكار | كالاي اماني ما نزد ديگران | Consignor goods | معين
+ | 111512 | بدهكار | واسط انتقال بين انبار | Intermediary stock transfer | معين
+ | 111601 | بدهكار | كار در جريان ساخت | Work in progress | معين
+ | 111701 | بدهكار | بهاي اصلي سفارش | Original order price | معين
+ | 111702 | بدهكار | هزينه هاي ثبت سفارش | Ordering costs | معين
+ | 111703 | بدهكار | هزينه هاي بيمه سفارش | Ordering insurance costs | معين
+ | 111704 | بدهكار | هزينه هاي بانكي سفارش | Ordering bank costs | معين
+ | 111705 | بدهكار | هزينه هاي گمركي | Customs costs | معين
+ | 111706 | بدهكار | حقوق و عوارض بندري | Port duties | معين
+ | 111707 | بدهكار | هزينه بازرسي گمركي | Customs inspection costs | معين
+ | 111708 | بدهكار | هزينه حق العمل ترخيص | Customs clearance costs | معين
+ | 111709 | بدهكار | هزينه حمل واردات | Import shipping cost | معين
+ | 111710 | بدهكار | هزينه حمل داخلي سفارش | Domestic shipping cost | معين
+ | 111711 | بدهكار | هزينه هاي انبارداري و دموراژ | Warehousing and demurrage costs | معين
+ | 111712 | بدهكار | ساير هزينه هاي واردات | Other import costs | معين
+ | 111713 | بدهكار | سفارشات در راه | Orders in transit | معين
+ | 111801 | بدهكار | پيش پرداخت خريد موجودي ها | Prepaid inventory | معين
+ | 111802 | بدهكار | پيش پرداخت خريد دارايي هاي ثابت | Prepaid tangible assets | معين
+ | 111803 | بدهكار | پيش پرداخت هزينه‌ هاي جاري | Prepaid current costs | معين
+ | 111804 | بدهكار | پيش پرداخت بيمه آتش سوزي | Prepaid fire insurance | معين
+ | 111805 | بدهكار | پيش پرداخت بيمه مسئوليت | Prepaid liability insurance | معين
+ | 111806 | بدهكار | پيش پرداخت بيمه تكميل درمان | Prepaid major medical insurance | معين
+ | 111807 | بدهكار | پيش پرداخت ماليات | Prepaid tax | معين
+ | 111808 | بدهكار | پيش پرداخت اجاره | Prepaid rent | معين
+ | 111809 | بدهكار | پيش پرداخت هزينه سود و كارمزد وامها | Prepaid loan interest and fees | معين
+ | 111810 | بدهكار | پيش پرداخت ماليات ارزش افزوده | Prepaid VAT | معين
+ | 111811 | بدهكار | پيش پرداخت عوارض ارزش افزوده | Prepaid value-added fees | معين
+ | 111812 | بدهكار | پيش پرداخت خريد خدمات | Prepaid services | معين
+ | 111813 | بدهكار | پيش پرداخت بيمه دارائيها | Assets insurance down payment | معين
+ | 121001 | بدهكار | زمين | Land | معين
+ | 121002 | بدهكار | ساختمانها | Buildings | معين
+ | 121003 | بدهكار | تاسيسات | Facilities | معين
+ | 121004 | بدهكار | ماشين آلات و تجهيزات توليد | Manufacturing equipment and machinery | معين
+ | 121005 | بدهكار | وسائط نقليه | Motor vehicles | معين
+ | 121006 | بدهكار | كامپيوتر و تجهيزات شبكه و اينترنت | Computers and network and Internet equipment | معين
+ | 121007 | بدهكار | اثاثيه و منصوبات | Furniture and fixtures | معين
+ | 121101 | بستانكار | استهلاك انباشته ساختمانها | Retained depreciation of buildings | معين
+ | 121102 | بستانكار | استهلاك انباشته تاسيسات | Accumulated depreciation of facilities | معين
+ | 121103 | بستانكار | استهلاك انباشته ماشين آلات و تجهيزات | Accumulated depreciation of equipment and machinery | معين
+ | 121104 | بستانكار | استهلاك انباشته وسائط نقليه | Accumulated depreciation of motor vehicles | معين
+ | 121105 | بستانكار | استهلاك انباشته كامپيوتر و تجهيزات شبكه | Accumulated depreciation of computers and network and Internet equipment | معين
+ | 121106 | بستانكار | استهلاك انباشته اثاثيه و منصوبات | Accumulated depreciation of furniture and fixtures | معين
+ | 121201 | بدهكار | نرم افزارها | Software | معين
+ | 121202 | بدهكار | حق الامتياز خريد تلفن ثابت | Landline royalty | معين
+ | 121203 | بدهكار | سرقفلي | Goodwill | معين
+ | 121204 | بدهكار | برند تجاري | Brand | معين
+ | 121205 | بدهكار | ساير حق الامتيازها | Other royalties | معين
+ | 121301 | بدهكار | سپرده ‌هاي بلند مدت نزد بانكها | Long-term deposits at banks | معين
+ | 121302 | بدهكار | حسابهاي دريافتني بلند مدت | Long-term accounts receivable | معين
+ | 121401 | بدهكار | حسابهاي بانكي مسدود شده | Frozen bank accounts | معين
+ | 121402 | بدهكار | اموال مسدود شده | Frozen assets | معين
+ | 121403 | بدهكار | داراييهاي بلا استفاده | Idle assets | معين
+ | 121404 | بدهكار | حق الامتيازها و ودايع | Royalties and deposits | معين
+ | 211001 | بستانكار | حسابهاي پرداختني تجاري | Trade accounts payable | معين
+ | 211002 | بستانكار | اسناد پرداختني ريالي | Rials notes payable | معين
+ | 211003 | بستانكار | اسناد پرداختني ارزي | Currency notes payable | معين
+ | 211004 | بستانكار | كالاي اماني ديگران نزد ما | Consignee goods | معين
+ | 211101 | بستانكار | حقوق و دستمزد پرداختني | Salaries payable | معين
+ | 211102 | بستانكار | عيدي پرداختني | Year-End Bonus Payable | معين
+ | 211103 | بستانكار | كارانه و پاداش پرداختني | Fee-for-service and bonus payable | معين
+ | 211104 | بستانكار | تسويه حقوق پرداختني | Salaries settlement payable | معين
+ | 211105 | بستانكار | روند حقوق | Salary Roundoff | معين
+ | 211106 | بستانكار | حق الزحمه پرداختني | Fees payable | معين
+ | 211107 | بستانكار | حق مشاوره پرداختني | Consulting fees payable | معين
+ | 211108 | بستانكار | حق الوكاله پرداختني | Lawyer’s fees payable | معين
+ | 211109 | بستانكار | اجاره پرداختني | Rent payable | معين
+ | 211110 | بستانكار | ساير حسابهاي پرداختني | Other payable accounts | معين
+ | 211111 | بستانكار | كميسيون و پورسانت پرداختني | Commission payable | معين
+ | 211112 | بستانكار | هزينه خدمات حسابرسي پرداختني | Audit fees payable | معين
+ | 211113 | بستانكار | حق حضور پرداختني هيات مديره | Board attendance fees payable | معين
+ | 211114 | بستانكار | حق حضور پرداختني كميته حسابرسي | Audit committee attendance fees payable | معين
+ | 211115 | بستانكار | ساير هزينه‌ هاي پرداختني | Other costs payable | معين
+ | 211116 | بستانكار | عوارض شهرداري | Municipality charges | معين
+ | 211117 | بستانكار | حق عضويت پرداختني | Subscription fees payable | معين
+ | 211118 | بستانكار | پيمانكاران | Contractors | معين
+ | 211119 | بستانكار | ودايع دريافتي از اشخاص | Deposits received from affiliates | معين
+ | 211120 | بستانكار | بهره پرداختني بانكي | Bank interest payable | معين
+ | 211121 | بستانكار | جريمه ديركرد وام بانكي | Penalty interest | معين
+ | 211122 | بستانكار | بهره سنوات آتي وام بانكي | Deferred loan interest | معين
+ | 211123 | بستانكار | حق بيمه پرداختني كاركنان | Employee premium payable | معين
+ | 211124 | بستانكار | حق بيمه پرداختني اشخاص ثالث | Third-party premium payable | معين
+ | 211125 | بستانكار | بيمه عمر و حوادث پرداختني | Personal life and accident insurance payable | معين
+ | 211126 | بستانكار | بيمه تكميلي پرداختني | Supplementary insurance payable | معين
+ | 211127 | بستانكار | ماليات عملكرد پرداختني | Performance tax payable | معين
+ | 211128 | بستانكار | ماليات حقوق پرداختني كاركنان | Employee salaries tax payable | معين
+ | 211129 | بستانكار | ماليات تكليفي پرداختني | Witholding tax payable | معين
+ | 211130 | بستانكار | ماليات ارزش افزوده پرداختي | VAT payable | معين
+ | 211131 | بستانكار | عوارض ارزش افزوده پرداختي | Value-added fees payable | معين
+ | 211132 | بستانكار | سود سهام پرداختني | Dividend payable | معين
+ | 211201 | بستانكار | پيش دريافت فروش محصولات | Products sales advance | معين
+ | 211209 | بستانكار | ساير پيش ‌دريافتها | Other advances | معين
+ | 211301 | بستانكار | ذخيره ماليات | Tax reserve | معين
+ | 211401 | بستانكار | ذخيره مرخصي استفاده‌ نشده | Unused leaves reserve | معين
+ | 211402 | بستانكار | ذخيره ساير هزينه ها | Other costs reserve | معين
+ | 221001 | بستانكار | حسابهاي پرداختني بلند مدت | Long-term accounts payable | معين
+ | 221002 | بستانكار | اسناد پرداختني بلند مدت ريالي | Rials long-term notes payable | معين
+ | 221003 | بستانكار | اسناد پرداختني بلند مدت ارزي | Currency long-term notes payable | معين
+ | 221101 | بستانكار | تسهيلات مالي دريافتي از بانكها | Financial facilities received from banks | معين
+ | 221102 | بستانكار | تسهيلات پرداختني بلند مدت - سلف | Long-term facilities payable - forward | معين
+ | 221103 | بستانكار | پرداختني هاي بلند مدت به ساير اشخاص | Long-term payable to third parties | معين
+ | 221104 | بستانكار | تسهيلات پرداختني بلند مدت - فروش اقساطي | Long-term facilities payable - installment sales | معين
+ | 221201 | بستانكار | ذخيره مزاياي پايان خدمت كاركنان | End-of-service gratuity of employees | معين
+ | 311001 | بستانكار | سرمايه | Capital | معين
+ | 311101 | بستانكار | اندوخته قانوني | Legal reserve | معين
+ | 311201 | بستانكار | ساير اندوخته ها | Other accumulations | معين
+ | 311301 | بستانكار | سود و زيان انباشته | Retained earning and loss | معين
+ | 311302 | بستانكار | تعديلات سنواتي | Annual adjustments | معين
+ | 311401 | بستانكار | سود و زيان جاري | Current earnings and loss | معين
+ | 311501 | بستانكار | تقسيم سود | Dividend | معين
+ | 411001 | بستانكار | فروش داخلي محصولات | Domestic product sales | معين
+ | 411002 | بستانكار | فروش خارجي محصولات | Foreign product sales | معين
+ | 411003 | بستانكار | فروش خدمات | Service sales | معين
+ | 411004 | بستانكار | برگشت از فروش داخلي محصولات | Domestic product sales return | معين
+ | 411005 | بستانكار | برگشت از فروش خارجي محصولات | Foreign product sales return | معين
+ | 411006 | بستانكار | برگشت از فروش خدمات | Service sales return | معين
+ | 411007 | بستانكار | تخفيفات فروش داخلي محصولات | Domestic product sales discounts | معين
+ | 411008 | بستانكار | تخفيفات فروش خارجي محصولات | Foreign product sales discounts | معين
+ | 411009 | بستانكار | تخفيفات فروش خدمات | Service sales discounts | معين
+ | 411201 | بستانكار | سود و زيان فروش ضايعات | Salvage earnings and loss | معين
+ | 411202 | بستانكار | كسر و اضافات انبار | Inventory cash short and over | معين
+ | 411203 | بستانكار | ضايعات غيرعادي توليد | Abnormal manufacturing spoilage | معين
+ | 411204 | بستانكار | ساير درآمدها و هزينه هاي عملياتي | Other operational incomes and costs | معين
+ | 511001 | بدهكار | بهاي تمام‌ شده كالاي فروش رفته داخلي محصولات | Cost of sold domestic products | معين
+ | 511002 | بدهكار | بهاي تمام شده كالاي فروش رفته خارجي محصولات | Cost of sold foreign products | معين
+ | 511003 | بدهكار | بهاي تمام شده خدمات | Cost of services | معين
+ | 611001 | بدهكار | حقوق پايه | Base pay | معين
+ | 611002 | بدهكار | حق مسكن | Housing allowance | معين
+ | 611003 | بدهكار | بن كارگري و خواروبار | Foodstuff allowance | معين
+ | 611004 | بدهكار | پايه سنواتي | Service years allowance | معين
+ | 611005 | بدهكار | حق جذب | Expertise allowance | معين
+ | 611006 | بدهكار | حق مسئوليت | Duty allowance | معين
+ | 611007 | بدهكار | حق سرپرستي | Guardianship allowance | معين
+ | 611008 | بدهكار | حق اولاد | Children allowance | معين
+ | 611009 | بدهكار | كارانه و پاداش | Fee-for-service and bonus | معين
+ | 611010 | بدهكار | حق ماموريت | Mission allowance | معين
+ | 611011 | بدهكار | اضافه كاري | Overtime | معين
+ | 611012 | بدهكار | حق شيفت و شبكاري | Night-shift allowance | معين
+ | 611013 | بدهكار | حق نوبت كاري | Work-shift allowance | معين
+ | 611014 | بدهكار | مرخصي استفاده نشده | Unused leaves | معين
+ | 611015 | بدهكار | عيدي | Year-End Bonus | معين
+ | 611016 | بدهكار | بيمه بيكاري | Unemployment insurance | معين
+ | 611017 | بدهكار | بيمه سهم كارفرما | Employers insurance contribution | معين
+ | 611018 | بدهكار | حقوق و مزاياي معوق | Outstanding salaries and benefits | معين
+ | 611019 | بدهكار | بازخريد سنوات خدمت كاركنان | Employee buyout | معين
+ | 611020 | بدهكار | ساير حقوق و مزايا | Other salaries and benefits | معين
+ | 611021 | بدهكار | جريمه بيمه تامين اجتماعي | Social Security insurance penalty | معين
+ | 611022 | بدهكار | جريمه كسر كار | Undertime penalty | معين
+ | 611101 | بدهكار | هزينه سفر، اقامت و ماموريت | Travel, accommodation, and mission costs | معين
+ | 611102 | بدهكار | مزاياي غير نقدي | Non-cash benefits | معين
+ | 611103 | بدهكار | پذيرايي و آبدارخانه | Entertainment costs | معين
+ | 611104 | بدهكار | هزينه اياب و ذهاب كاركنان | Dead heading pay | معين
+ | 611105 | بدهكار | ساير هزينه هاي كاركنان | Other employee costs | معين
+ | 611106 | بدهكار | هزينه ناهار | Meals costs | معين
+ | 611107 | بدهكار | هزينه آموزش كاركنان | Staff training costs | معين
+ | 611108 | بدهكار | هزينه سرويس كاركنان | Employee shuttle costs | معين
+ | 611109 | بدهكار | هزينه بيمه مسئوليت | Liability insurance costs | معين
+ | 611110 | بدهكار | هزينه بيمه عمر و حوادث كاركنان | Personal life and accident insurance costs | معين
+ | 611111 | بدهكار | هزينه بيمه تكميل درمان | Major medical insurance costs | معين
+ | 611201 | بدهكار | تعمير و نگهداري ساختمان و تاسيسات | Building and facilities maintenance costs | معين
+ | 611202 | بدهكار | تعمير و نگهداري ماشين آلات و تجهيزات توليد | Manufacturing equipment and machinery maintenance costs | معين
+ | 611203 | بدهكار | تعمير و نگهداري وسائط نقليه | Motor vehicle maintenance costs | معين
+ | 611204 | بدهكار | تعمير و نگهداري كامپيوتر و شبكه | Computers and network maintenance costs | معين
+ | 611205 | بدهكار | تعمير و نگهداري اثاثيه ومنصوبات | Furniture and fixtures maintenance costs | معين
+ | 611206 | بدهكار | هزينه سوخت كارخانه | Factory fuel costs | معين
+ | 611207 | بدهكار | هزينه سوخت وسائط نقليه | Motor vehicle fuel costs | معين
+ | 611208 | بدهكار | هزينه آب مصرفي | Utility (water) costs | معين
+ | 611209 | بدهكار | هزينه برق مصرفي | Utility (electricity) costs | معين
+ | 611210 | بدهكار | هزينه گاز مصرفي | Utility (natural gas) costs | معين
+ | 611211 | بدهكار | هزينه تلفن مصرفي | Utility (landline) costs | معين
+ | 611212 | بدهكار | ابزار و لوازم فني مصرفي | Consumed technical equipment | معين
+ | 611213 | بدهكار | هزينه ملزومات و نوشت افزار | Supples and stationery costs | معين
+ | 611214 | بدهكار | هزينه پست ، TPG و ... | Postage, TPG, etc. costs | معين
+ | 611215 | بدهكار | هزينه آژانس و اسنپ و ... | Cab, Snapp!, etc. costs | معين
+ | 611216 | بدهكار | بيمه دارائيهاي ثابت | Fixed assets insurance | معين
+ | 611217 | بدهكار | بيمه موجودي ها | Inventory insurance | معين
+ | 611218 | بدهكار | هزينه بيمه آتش سوزي | Fire insurance costs | معين
+ | 611219 | بدهكار | هزينه مطالبات سوخت شده | Bad debt costs | معين
+ | 611220 | بدهكار | هزينه مطالبات مشكوك الوصول | Doubtful debts costs | معين
+ | 611221 | بدهكار | هزينه قطعات كامپيوتري و شبكه | Computer parts and network costs | معين
+ | 611222 | بدهكار | هزينه حمل بار به كارخانه | Factory shipping costs | معين
+ | 611223 | بدهكار | ساير هزينه هاي سربار ساخت | Other manufacturing overhead cost | معين
+ | 611224 | بدهكار | هزينه حسابرسي | Audit costs | معين
+ | 611225 | بدهكار | هزينه اينترنت | Internet costs | معين
+ | 611226 | بدهكار | هزينه پشتيباني نرم افزار | Software support costs | معين
+ | 611227 | بدهكار | هزينه حمل متفرقه | Other shipping costs | معين
+ | 611228 | بدهكار | هزينه اجاره | Rental costs | معين
+ | 611229 | بدهكار | ساير هزينه هاي عملياتي | Other operational costs | معين
+ | 611230 | بدهكار | هزينه مواد مصرفي غير مستقيم توليد | Indirect material usage costs | معين
+ | 611231 | بدهكار | هزينه مواد مصرفي مستقيم توليد | Direct material usage costs | معين
+ | 611301 | بدهكار | هزينه استهلاك ساختمان | Building depreciation costs | معين
+ | 611302 | بدهكار | هزينه استهلاك تاسيسات | Facilities depreciation costs | معين
+ | 611303 | بدهكار | هزينه استهلاك ماشين آلات وتجهيزات توليد | Manufacturing equipment and machinery depreciation costs | معين
+ | 611304 | بدهكار | هزينه استهلاك وسائط نقليه | Motor vehicle depreciation costs | معين
+ | 611305 | بدهكار | هزينه استهلاك كامپيوتر و تجهيزات شبكه | Computers and network equipment depreciation costs | معين
+ | 611306 | بدهكار | هزينه استهلاك اثاثيه و منصوبات | Furniture and fixtures depreciation costs | معين
+ | 611401 | بدهكار | هزينه تبليغات | Advertising costs | معين
+ | 611402 | بدهكار | هزينه شركت درمناقصه | Tender-attendance costs | معين
+ | 611403 | بدهكار | هزينه بازاريابي و پورسانت فروش | Marketing and sales commission costs | معين
+ | 611404 | بدهكار | هزينه هاي واخواست | Dishonored costs | معين
+ | 611405 | بدهكار | جريمه تعزيرات | Discretionary penalty | معين
+ | 611406 | بدهكار | هزينه هاي انبارداري فروش | Sales warehousing costs | معين
+ | 611407 | بدهكار | هزينه هاي سايت اينترنتي و فضاي مجازي | Website and cyberspace costs | معين
+ | 611408 | بدهكار | ساير هزينه هاي توزيع و فروش | Other distribution and sales costs | معين
+ | 611409 | بدهكار | حق عضويت | Membership fees | معين
+ | 611410 | بدهكار | هزينه هاي بسته بندي | Packaging costs | معين
+ | 611411 | بدهكار | هزينه هاي نمايشگاه | Exhibition costs | معين
+ | 611501 | بدهكار | هدايا ، انعام و كمكهاي بلاعوض | Awards and grants | معين
+ | 611502 | بدهكار | هزينه هتل مهمانان خارجي | Foreign guests hotel costs | معين
+ | 611503 | بدهكار | هزينه هاي ثبتي و حقوقي | Registration and legal costs | معين
+ | 611504 | بدهكار | هزينه حق الزحمه و حق الوكاله | Fees and lawyer's fees | معين
+ | 611505 | بدهكار | ساير هزينه هاي اداري و تشكيلاتي | Other administrative costs | معين
+ | 611506 | بدهكار | هزينه هاي شهرداري | Municipality costs | معين
+ | 621001 | بدهكار | هزينه سود و كارمزد وامها | Loan interest and fees | معين
+ | 621002 | بدهكار | هزينه كارمزد خدمات بانكي | Banking fees | معين
+ | 621003 | بدهكار | هزينه جريمه دير كرد وامها | Penalty interest costs | معين
+ | 621004 | بدهكار | هزينه بهره وام بانكي | Bank loan interest costs | معين
+ | 621005 | بدهكار | هزينه بهره غير بانكي | Non-banking interest costs | معين
+ | 621006 | بدهكار | كارمزد صدور ضمانتنامه | Guarantee issuance fees | معين
+ | 621007 | بدهكار | هزينه خريد سفته | Promissory note costs | معين
+ | 621008 | بدهكار | ساير هزينه هاي مالي | Other financial costs | معين
+ | 621101 | بدهكار | سود و زيان ناشي از تسعير ارز | Profit (loss) arising from currency exchange | معين
+ | 621102 | بدهكار | سود و زيان ناشي از فروش دارائيها | Profit (loss) arising from sales of assets | معين
+ | 621103 | بدهكار | سود و زيان ناشي از بيمه دارائيها | Profit (loss) arising from assets insurance | معين
+ | 621104 | بدهكار | تخفيفات نقدي فروش | Sales cash discounts | معين
+ | 621105 | بدهكار | تخفيفات نقدي خريد | Purchase cash discounts | معين
+ | 621106 | بدهكار | زيان ناشي از اسقاط دارائيها | Loss arising from assets salvage | معين
+ | 621107 | بدهكار | زيان ناشي از حذف دارائيها | Loss arising from assets write–off | معين
+ | 621108 | بدهكار | سود سپرده بانكي | Bank deposits earn interest | معين
+ | 621109 | بدهكار | ساير درآمدهاي غير عملياتي | Other non-operational incomes | معين
+ | 911001 | مهم نيست | اسناد تضميني دريافتي از كاركنان | Secured notes received from employees | معين
+ | 911002 | مهم نيست | ضمانت نامه هاي بانكي | Bank guarantee | معين
+ | 911003 | مهم نيست | ساير حسابهاي انتظامي به نفع شركت | Other contra asset | معين
+ | 911004 | مهم نيست | اسناد تضميني تنخواه | Petty cash secured notes | معين
+ | 911101 | مهم نيست | ضمانت نامه هاي شركت در مناقصه و مزايده | Tender and bid attendance guarantees | معين
+ | 911102 | مهم نيست | ضمانت نامه هاي حسن انجام كار | Goodwill guarantees | معين
+ | 911103 | مهم نيست | اسنادتضميني بابت سفارشات | Secured notes for orders | معين
+ | 911104 | مهم نيست | اسناد تضميني بابت ضمانت نامه هاي گمركي | Secured notes for customs guarantees | معين
+ | 911105 | مهم نيست | اسناد تضميني بابت تسهيلات مالي دريافتي | Secured notes for received financial facilities | معين
+ | 911106 | مهم نيست | ساير حسابهاي انتظامي به عهده شركت | Other contra liability | معين
+ | 911107 | مهم نيست | ضمانت نامه هاي دريافت پيش دريافت | Received/advance guarantees | معين
+ | 911201 | مهم نيست | طرف حساب انتظامي | Contra memorandum accounts | معين
+ | 911301 | مهم نيست | تراز افتتاحيه | Opening balance | معين
+

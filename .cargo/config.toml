@@ -1,0 +1,8 @@
+# Standard Windows MSVC toolchain configuration.
+# Do NOT hardcode temporary linker paths (e.g. AppData\Local\Temp\...).
+# Cargo automatically uses MSVC link.exe from Visual Studio Build Tools
+# (or lld-link.exe when installed and configured below).
+#
+# Optional faster linker (if LLVM lld-link.exe is installed):
+# [target.x86_64-pc-windows-msvc]
+# linker = "lld-link.exe"
