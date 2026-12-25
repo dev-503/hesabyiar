@@ -1,0 +1,29 @@
+import os, sqlite3
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+db = sqlite3.connect(":memory:")
+for s in ["schema.sql","schema2.sql","schema3.sql","schema4.sql","schema5.sql","schema6.sql","schema7.sql","schema8.sql","schema9.sql"]:
+    db.executescript(open(os.path.join(ROOT, "src", s), encoding="utf-8").read())
+db.execute("INSERT INTO fiscal_years(title,start_date,end_date) VALUES('1405','1405/01/01','1405/12/29')")
+tests = [
+    ("trial_full", "SELECT a.id,a.code,a.name,a.level,a.parent_id,0 od,0 oc,SUM(b.debit) pd,SUM(b.credit) pc FROM bal_summary b JOIN accounts a ON a.id=b.account_id WHERE b.year_id=? GROUP BY a.id", (1,)),
+    ("trial_range", "SELECT a.id,a.code,a.name,a.level,a.parent_id,SUM(CASE WHEN l.date<? THEN l.debit ELSE 0 END) od,SUM(CASE WHEN l.date<? THEN l.credit ELSE 0 END) oc,SUM(CASE WHEN l.date>=? THEN l.debit ELSE 0 END) pd,SUM(CASE WHEN l.date>=? THEN l.credit ELSE 0 END) pc FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' JOIN accounts a ON a.id=l.account_id WHERE l.year_id=? AND l.date<=? GROUP BY a.id", ("1405/01/01","1405/01/01","1405/01/01","1405/01/01",1,"1405/12/29")),
+    ("costcc", "SELECT cc.name n, b.account_id aid, a.code acode, a.name aname, SUM(b.debit-b.credit) bal FROM bal_cc b JOIN cost_centers cc ON cc.id=b.cost_center_id JOIN accounts a ON a.id=b.account_id WHERE b.year_id=? AND b.cost_center_id<>0 GROUP BY cc.id,a.id ORDER BY cc.code,a.code", (1,)),
+    ("costfn", "SELECT cf.name n, b.account_id aid, a.code acode, a.name aname, SUM(b.debit-b.credit) bal FROM bal_cc b JOIN cost_functions cf ON cf.id=b.function_id JOIN accounts a ON a.id=b.account_id WHERE b.year_id=? AND b.function_id<>0 GROUP BY cf.id,a.id ORDER BY cf.code,a.code", (1,)),
+    ("ledger", "SELECT * FROM (SELECT l.id,l.date,v.no vno,v.kind vk,COALESCE(l.description,v.description) d,l.debit,l.credit,p.name pn,t.title tt,SUM(l.debit-l.credit) OVER (ORDER BY l.date,v.no,l.id) run FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' LEFT JOIN parties p ON p.id=l.party_id LEFT JOIN treasuries t ON t.id=l.bank_id WHERE l.year_id=? AND l.account_id=? AND l.date<=?) WHERE date>=? ORDER BY date,vno,id", (1,1,"1405/12/29","1405/01/01")),
+    ("journal", "SELECT * FROM vouchers WHERE year_id=? AND status='posted' AND date BETWEEN ? AND ? ORDER BY date,no LIMIT 40 OFFSET ?", (1,"1405/01/01","1405/12/29",0)),
+    ("stmt", "SELECT * FROM (SELECT l.id,l.date,v.no vno,v.kind vk,COALESCE(l.description,v.description) d,doc.no docno,doc.description docdesc,(SELECT GROUP_CONCAT(t.title,'، ') FROM doc_pay dp JOIN treasuries t ON t.id=dp.treasury_id WHERE dp.doc_id=doc.id) tnames,l.debit,l.credit,SUM(l.debit-l.credit) OVER (ORDER BY l.date,v.no,l.id) run FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' JOIN accounts a ON a.id=l.account_id AND a.stmt=1 LEFT JOIN documents doc ON doc.voucher_id=v.id WHERE l.party_id=? AND l.year_id=? AND l.date<=?) WHERE date>=? ORDER BY date,vno,id", (1,1,"1405/12/29","1405/01/01")),
+    ("debtors", "SELECT p.id,p.name,p.mobile,x.bal FROM (SELECT b.party_id,SUM(b.debit-b.credit) bal FROM bal_summary b JOIN accounts a ON a.id=b.account_id AND a.stmt=1 WHERE b.year_id=? AND b.party_id<>0 GROUP BY b.party_id HAVING bal>0) x JOIN parties p ON p.id=x.party_id ORDER BY ABS(x.bal) DESC LIMIT 300", (1,)),
+    ("kardex_OLD", "SELECT * FROM (SELECT m.date,m.qty,m.value,d.kind,d.no,w.name wn,SUM(m.qty) OVER (ORDER BY m.date,m.id) rq,SUM(m.value) OVER (ORDER BY m.date,m.id) rv FROM stock_moves m JOIN documents d ON d.id=m.doc_id JOIN warehouses w ON w.id=m.warehouse_id WHERE m.product_id=? AND m.date<=?) WHERE date>=? ORDER BY date, rowid", (1,"1405/12/29","1405/01/01")),
+    ("kardex_NEW", "SELECT * FROM (SELECT m.id,m.date,m.qty,m.value,d.kind,d.no,w.name wn,SUM(m.qty) OVER (ORDER BY m.date,m.id) rq,SUM(m.value) OVER (ORDER BY m.date,m.id) rv FROM stock_moves m JOIN documents d ON d.id=m.doc_id JOIN warehouses w ON w.id=m.warehouse_id WHERE m.product_id=? AND m.date<=?) WHERE date>=? ORDER BY date, id", (1,"1405/12/29","1405/01/01")),
+    ("sales_prod", "SELECT p.code k1,p.name k2,SUM(CASE d.kind WHEN 'sale' THEN 1 ELSE -1 END*l.qty) q,SUM(CASE d.kind WHEN 'sale' THEN 1 ELSE -1 END*l.amount) amt,SUM(CASE d.kind WHEN 'sale' THEN 1 ELSE -1 END*l.cost) cost FROM doc_lines l JOIN documents d ON d.id=l.doc_id JOIN products p ON p.id=l.product_id WHERE d.kind IN (?,?) AND d.date BETWEEN ? AND ? GROUP BY p.id ORDER BY amt DESC LIMIT 1000", ("sale","sret","1405/01/01","1405/12/29")),
+    ("pnl", "SELECT a.code,a.name,a.kind,SUM(l.credit-l.debit) bal FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' AND v.kind<>'cl' JOIN accounts a ON a.id=l.account_id AND a.kind IN ('revenue','cost','expense') WHERE l.year_id=? AND l.date BETWEEN ? AND ? GROUP BY a.id HAVING bal<>0 ORDER BY a.code", (1,"1405/01/01","1405/12/29")),
+    ("bs", "SELECT a.code,a.name,a.kind,a.nature,SUM(b.debit-b.credit) bal FROM bal_summary b JOIN accounts a ON a.id=b.account_id WHERE b.year_id=? AND a.kind IN ('asset','liability','equity','temp') GROUP BY a.id HAVING bal<>0 ORDER BY a.code", (1,)),
+    ("vat", "SELECT substr(date,6,2) m,kind,SUM(subtotal-discount+extra) base,SUM(vat) vat FROM documents WHERE year_id=? AND kind IN ('sale','sret','buy','bret') GROUP BY m,kind", (1,)),
+    ("monthly_profit", "SELECT COALESCE(SUM(l.credit-l.debit),0) FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' AND v.kind<>'cl' JOIN accounts a ON a.id=l.account_id AND a.kind IN ('revenue','cost','expense') WHERE l.year_id=? AND l.date BETWEEN ? AND ?", (1,"1405/10/01","1405/10/30")),
+]
+for n, q, p in tests:
+    try:
+        db.execute(q, p).fetchall()
+        print(f"[OK]   {n}")
+    except Exception as e:
+        print(f"[FAIL] {n}: {e}")

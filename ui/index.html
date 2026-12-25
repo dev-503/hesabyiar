@@ -1956,6 +1956,10 @@ var TABS = [];          // [{id, title, page, params, render}]
 var ACTIVE = -1;
 
 function tabTitle(p, params) {
+  if (p === "reports" && params && params.rep) {
+    var rm = (typeof REPS !== "undefined") && REPS.filter(function (r) { return r[0] === params.rep; })[0];
+    if (rm) return rm[1];
+  }
   var item = null; NAV.forEach(function (g) { g[1].forEach(function (i) { if (i[0] === p) item = i; }); });
   if (!item) return p;
   return item[1];
@@ -2018,7 +2022,7 @@ function switchTab(i, silent) {
   if (S.year && ys) { var opt = ys.querySelector('option[value="' + S.year.id + '"]'); if (opt) opt.selected = true; }
   renderTabs();
   var el = $("#pg"); el.innerHTML = '<div class="empty">در حال بارگذاری…</div>';
-  try { t.render(el); } catch (e) { el.innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; }
+  try { t.render(el, t.params); } catch (e) { el.innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; }
 }
 function closeTab(i) {
   if (TABS.length <= 1 || (TABS[i] && TABS[i].page === "dash")) return;
@@ -2115,14 +2119,16 @@ async function pgDash(el) {
     QV("SELECT COALESCE(SUM(CASE kind WHEN 'sale' THEN subtotal-discount ELSE -(subtotal-discount) END),0) FROM documents WHERE kind IN ('sale','sret') AND date=?", [t]),
     QV("SELECT COUNT(*) FROM vouchers WHERE year_id=? AND status='draft'", [y.id]),
     QV("SELECT COUNT(*) FROM inst_contracts WHERE status='active'"),
-    QV("SELECT COUNT(*) FROM prod_orders WHERE status IN ('open','in_progress')")
+    QV("SELECT COUNT(*) FROM prod_orders WHERE status IN ('open','in_progress')"),
+    QV("SELECT COALESCE(SUM(l.credit-l.debit),0) FROM voucher_lines l JOIN vouchers v ON v.id=l.voucher_id AND v.status='posted' AND v.kind<>'cl' JOIN accounts a ON a.id=l.account_id AND a.kind IN ('revenue','cost','expense') WHERE l.year_id=? AND l.date BETWEEN ? AND ?", [y.id, mstart, t])
   ]);
   var cash = qs[0], rp = qs[1] || { rec: 0, pay: 0 }, inv = qs[2], ms = qs[3] || { v: 0, c: 0 }, profit = qs[4], chq = qs[5], low = qs[6], months = qs[7], recent = qs[8];
-  var insOver = qs[9] || { amt: 0, cnt: 0 }, insSoon = qs[10] || { amt: 0, cnt: 0 }, topCust = qs[11], topProd = qs[12], exps = qs[13], todaySales = qs[14], drafts = qs[15], insActive = qs[16], prodActive = qs[17];
+  var insOver = qs[9] || { amt: 0, cnt: 0 }, insSoon = qs[10] || { amt: 0, cnt: 0 }, topCust = qs[11], topProd = qs[12], exps = qs[13], todaySales = qs[14], drafts = qs[15], insActive = qs[16], prodActive = qs[17], monthProfit = qs[18] || 0;
   var labels = [], sa = [], ba = [];
   for (var i = 0; i < 12; i++) { var mm = String(i + 1).padStart(2, "0"), row = months.filter(function (r) { return r.m === mm; })[0] || {}; labels.push(MONTHS[i].slice(0, 4)); sa.push(row.sale || 0); ba.push(row.buy || 0); }
   var totalYearSales = sa.reduce(function (a, b) { return a + b; }, 0);
   var netMargin = totalYearSales ? Math.round(profit / totalYearSales * 1000) / 10 : 0;
+  var monthMargin = ms.v ? Math.round(monthProfit / ms.v * 1000) / 10 : 0;
   var sparkSales = sa.slice(-6);
   var sparkBuys = ba.slice(-6);
   var sparkProfit = sa.slice(-6).map(function(s, idx) { return s - (ba.slice(-6)[idx] || 0); });
@@ -2137,8 +2143,8 @@ async function pgDash(el) {
     '<div class="grid g4" style="margin-bottom:12px">' +
     kashiStatCard({ title: "فروش امروز", value: M(todaySales), unit: MU(), icon: "invoice", caption: "فاکتورهای صادرشده امروز", sparkline: [0, todaySales*0.5, todaySales] }) +
     kashiStatCard({ title: "فروش خالص این ماه", value: M(ms.v), unit: fa(ms.c) + " فاکتور", icon: "receipt", change: 8.5, caption: "نسبت به ماه قبل", sparkline: sparkSales }) +
-    kashiStatCard({ title: "سود (زیان) سال جاری", value: M(profit), unit: MU(), icon: "trending-up", change: netMargin, caption: "حاشیه سود: " + fa(netMargin) + "٪", sparkline: sparkProfit }) +
-    kashiStatCard({ title: "حاشیه سود خالص", value: fa(netMargin) + "٪", unit: "درصد", icon: "percent", change: netMargin >= 0 ? netMargin : -netMargin, caption: "نسبت به فروش کل دوره", sparkline: [netMargin*0.8, netMargin*0.9, netMargin] }) +
+    kashiStatCard({ title: "سود (زیان) سال جاری", value: M(profit), unit: MU(), icon: "trending-up", change: netMargin, caption: "سود خالص ماه جاری: " + M(monthProfit) + " " + MU(), sparkline: sparkProfit }) +
+    kashiStatCard({ title: "حاشیه سود خالص", value: fa(netMargin) + "٪", unit: "کل سال", icon: "percent", change: monthMargin, caption: "حاشیه سود ماه جاری: " + fa(monthMargin) + "٪", sparkline: [netMargin*0.8, netMargin*0.9, netMargin] }) +
     "</div>" +
     (insActive || prodActive ? '<div class="grid g4" style="margin-bottom:12px">' +
       (insActive ? kashiStatCard({ title: "قراردادهای اقساطی فعال", value: fa(insActive), unit: "قرارداد", icon: "billing-cycle", caption: "در حال وصول" }) +
@@ -3122,7 +3128,7 @@ async function pgStock(el) {
 var KD_L = { sale: "فروش", buy: "خرید", sret: "برگشت فروش", bret: "برگشت خرید", adj: "تعدیل", wtr: "انتقال" };
 async function kardexView(box, pid, wh, from, to) {
   var p = await Q1("SELECT * FROM products WHERE id=?", [pid]);
-  var rows = await Q("SELECT * FROM (SELECT m.date,m.qty,m.value,d.kind,d.no,w.name wn,SUM(m.qty) OVER (ORDER BY m.date,m.id) rq,SUM(m.value) OVER (ORDER BY m.date,m.id) rv FROM stock_moves m JOIN documents d ON d.id=m.doc_id JOIN warehouses w ON w.id=m.warehouse_id WHERE m.product_id=?" + (wh ? " AND m.warehouse_id=?" : "") + " AND m.date<=?) WHERE date>=? ORDER BY date, rowid", wh ? [pid, wh, to, from] : [pid, to, from], 5000);
+  var rows = await Q("SELECT * FROM (SELECT m.id,m.date,m.qty,m.value,d.kind,d.no,w.name wn,SUM(m.qty) OVER (ORDER BY m.date,m.id) rq,SUM(m.value) OVER (ORDER BY m.date,m.id) rv FROM stock_moves m JOIN documents d ON d.id=m.doc_id JOIN warehouses w ON w.id=m.warehouse_id WHERE m.product_id=?" + (wh ? " AND m.warehouse_id=?" : "") + " AND m.date<=?) WHERE date>=? ORDER BY date, id", wh ? [pid, wh, to, from] : [pid, to, from], 5000);
   var open = await Q1("SELECT COALESCE(SUM(qty),0) q, COALESCE(SUM(value),0) v FROM stock_moves WHERE product_id=?" + (wh ? " AND warehouse_id=?" : "") + " AND date<?", wh ? [pid, wh, from] : [pid, from]);
   var h = '<div class="b" style="margin-bottom:8px">' + esc(p.name) + ' <span class="mut sm">(' + fa(p.code) + " — " + esc(p.unit) + ")</span></div>";
   var body = [{ _cls: "sub", date: from, kind: "", no: "", wn: "", qty: 0, value: 0, rq: open.q, rv: open.v, open: 1 }].concat(rows);
